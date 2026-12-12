@@ -39,6 +39,5 @@ for the **INF605 Image Processing and Computer Vision** course at Türk-Alman Ü
 ├── docs/               # Reference papers and documentation
 ├── src/                # Jupyter notebooks and Python source codes
 ├── results/            # Output images, comparison charts, and figures
-├── requirements.txt    # Python package dependencies
 ├── report/             # Final Report
 └── README.md           # Project documentation
