@@ -29,26 +29,6 @@
 
 </div>
 
-
-# 🦴 Parallel Thinning of Binary Shapes
-
-### Zhang–Suen (1984) & **TG-ZS (Topology-Guarded Zhang–Suen)**
-
-*Peeling pixels layer by layer — without breaking a single bone.*
-
-[[https://img.shields.io/badge/Course-INF605_Image_Processing-257de0?style=for-the-badge]](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes)
-[[https://img.shields.io/badge/Türk--Alman_Üniversitesi-Group_9-f47230?style=for-the-badge]](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes)
-[[https://img.shields.io/badge/Python-NumPy_·_SciPy_·_Pillow-3776AB?style=for-the-badge&logo=python&logoColor=white]](src/all_in_one_extended.ipynb)
-[[https://img.shields.io/badge/CACM_1984-Zhang_%26_Suen-00b894?style=for-the-badge]](https://doi.org/10.1145/357994.358023)
-
-<br>
-
-<img src="assets/thinning_evolution_shape.gif" alt="Parallel Thinning in Action on MPEG-7 teddy-1" width="95%">
-
-*Classic **Zhang–Suen (1984)** vs. our **TG-ZS** extension peeling `teddy-1.png` in real time — bright pixels are deleted on the current pass, the dark silhouette shows the original shape, and the right panel tracks their live difference map.*
-
-</div>
-
 ---
 
 ## 🎯 Why This Project Exists
