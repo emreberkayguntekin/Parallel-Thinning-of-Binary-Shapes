@@ -1,23 +1,14 @@
-&lt;div align=&quot;center&quot;&gt;
-
 # 🦴 Parallel Thinning of Binary Shapes
 
 ### Zhang–Suen (1984) & **TG-ZS (Topology-Guarded Zhang–Suen)**
 
 *Peeling pixels layer by layer — without breaking a single bone.*
 
-[](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes)
-[](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes)
-[Python](https://www.google.com/search?q=src%2Fall_in_one_extended.ipynb)
-[Paper](https://www.google.com/search?q=https%3A%2F%2Fdoi.org%2F10.1145%2F357994.358023)
+[](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes) [](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes) [Python](https://www.google.com/search?q=src%2Fall_in_one_extended.ipynb) [Paper](https://www.google.com/search?q=https%3A%2F%2Fdoi.org%2F10.1145%2F357994.358023)
 
-<br>
 
-&lt;img src=&quot;assets/thinning_evolution_shape.gif&quot; alt=&quot;Parallel Thinning in Action on MPEG-7 teddy-1&quot; width=&quot;95%&quot;&gt;
 
 *Classic **Zhang–Suen (1984)** vs. our **TG-ZS** extension peeling `teddy-1.png` in real time — bright pixels are deleted on the current pass, the dark silhouette shows the original shape, and the right panel tracks their live difference map.*
-
-&lt;/div&gt;
 
 ---
 
@@ -50,13 +41,9 @@ Classic Zhang–Suen is fast and elegant, *but* it has a few mischievous quirks 
 
 > **Idempotent Bonus:** After W4 removes a spur, TG-ZS runs a quick clean-up pass (W1 + W2) and staircase removal (W3) so that `tg_zs(tg_zs(x)) == tg_zs(x)`. Feed it its own output and nothing changes!
 
-&lt;div align=&quot;center&quot;&gt;
 
-&lt;img src=&quot;data/TG-ZS_flowchart.png&quot; alt=&quot;TG-ZS Flowchart&quot; width=&quot;92%&quot;&gt;
 
 *Complete pipeline of `tg_zs(binary, alpha=1.0, lu_wang=True, guard=True, strict=True)` — every box maps directly to the code in `src/all_in_one_extended.ipynb`.*
-
-&lt;/div&gt;
 
 ---
 
@@ -66,9 +53,7 @@ Classic Zhang–Suen is fast and elegant, *but* it has a few mischievous quirks 
 
 Every foreground pixel `P1 = 1` checks its eight surrounding neighbors clockwise from North (`P2`) back to North-West (`P9`):
 
-&lt;div align=&quot;center&quot;&gt;
-  &lt;img src=&quot;data/Designations%20of%20the%20nine%20pixels%20in%20a%203%20x%203%20window.png&quot; alt=&quot;3x3 Window Designations&quot; width=&quot;520&quot;&gt;
-&lt;/div&gt;
+
 
 Two simple numbers decide whether `P1` is safe to peel:
 - **`B(P1)`** — total number of foreground neighbors around `P1`.
@@ -77,9 +62,7 @@ Two simple numbers decide whether `P1` is safe to peel:
 - **`A(P1)`** — number of **`0 → 1` transitions** while walking the ring `P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P2`.
   - A pixel can only be deleted if **`A(P1) == 1`** (its foreground neighbors form a single unbroken arc).
 
-&lt;div align=&quot;center&quot;&gt;
-  &lt;img src=&quot;data/counting%20the%2001%20patterns%20in%20the%20ordered%20set%20P2,%20P3,%20P4,%20....%20P8,%20P9.png&quot; alt=&quot;Counting 01 transitions&quot; width=&quot;500&quot;&gt;
-&lt;/div&gt;
+
 
 Look at the diagram above: walking around `P1`, there are **two** `0 → 1` transitions, so **`A(P1) = 2`**. That means `P1` is a **bridge** holding two separate foreground groups together. Deleting it would snap the shape in half — so the algorithm leaves it right where it is!
 
@@ -89,8 +72,8 @@ If you deleted every boundary pixel at once, a 2-pixel-thick stroke would evapor
 
 | Sub-Iteration | Directional Conditions (must both equal `0`) | Pixels Targeted |
 | :---: | :--- | :--- |
-| **Pass 1** | `P2 · P4 · P6 = 0` &nbsp;and&nbsp; `P4 · P6 · P8 = 0` | South-east boundary points & north-west corner points |
-| **Pass 2** | `P2 · P4 · P8 = 0` &nbsp;and&nbsp; `P2 · P6 · P8 = 0` | North-west boundary points & south-east corner points |
+| **Pass 1** | `P2 · P4 · P6 = 0` and `P4 · P6 · P8 = 0` | South-east boundary points & north-west corner points |
+| **Pass 2** | `P2 · P4 · P8 = 0` and `P2 · P6 · P8 = 0` | North-west boundary points & south-east corner points |
 
 Within each pass, **all** qualifying pixels are marked on the frozen image *first*, then deleted **simultaneously**. Order does not matter — that's what makes the rule genuinely **parallel**.
 
@@ -101,11 +84,9 @@ Before jumping into Zhang–Suen, the repository also covers the classical morph
 - **Sequential Hit-or-Miss Thinning** (`A ⊗ {B}`): rotates structuring elements `B¹` through `B⁸` clockwise by 45° and peels one direction per pass, finishing with conversion to **m-connectivity** to remove redundant paths.
 - **Morphological Skeletons & Maximal Disks** (`S(A)`): finds the centers of maximal disks fitting inside `A`, computed via repeated erosions and openings — and fully reconstructible if you keep each erosion level `k`!
 
-&lt;div align=&quot;center&quot;&gt;
-  &lt;img src=&quot;data/Thinning%20of%20binary%20shapes.png&quot; alt=&quot;Thinning of binary shapes with B1 to B8&quot; width=&quot;48%&quot;&gt;
-  &amp;nbsp;&amp;nbsp;
-  &lt;img src=&quot;data/skeletons.png&quot; alt=&quot;Morphological skeletons and maximal disks&quot; width=&quot;48%&quot;&gt;
-&lt;/div&gt;
+
+
+
 
 ---
 
@@ -113,15 +94,11 @@ Before jumping into Zhang–Suen, the repository also covers the classical morph
 
 Shapes are fun, but real-world ink is where thinning algorithms earn their stripes. Watch how **Zhang–Suen** and **TG-ZS** peel the HCL2000 Chinese dragon character (`hcl_long.png`) side by side:
 
-&lt;div align=&quot;center&quot;&gt;
-  &lt;img src=&quot;assets/thinning_evolution_handwriting.gif&quot; alt=&quot;Handwriting skeletonization on HCL2000 hcl_long&quot; width=&quot;95%&quot;&gt;
-&lt;/div&gt;
+
 
 And here is a rapid tour across **all 6 datasets bundled in `src/data/`** using the exact 5-panel comparison view from `src/all_in_one_extended.ipynb` (Original → Binarized → Zhang–Suen → TG-ZS → Difference Map). Keep an eye on **`heart-1`**: classic Zhang–Suen loses the vertical line pointing into the bottom tip of the heart, while **TG-ZS** preserves it cleanly!
 
-&lt;div align=&quot;center&quot;&gt;
-  &lt;img src=&quot;assets/dataset_showcase_comparison.gif&quot; alt=&quot;6-Dataset Comparison Showcase&quot; width=&quot;98%&quot;&gt;
-&lt;/div&gt;
+
 
 ### Snapshot Metrics (Measured Directly from `all_in_one_extended.ipynb`)
 
@@ -231,7 +208,7 @@ diff_rgb = difference_map(binary_image, zs_result.skeleton, tg_skeleton)
 
 ---
 
-## Caveats & Known Limits
+## ⚠️ Caveats & Known Limits
 
 - **Heavy salt-and-pepper noise:** Because **W2 (Component Guard)** faithfully preserves *every* 8-connected component, an isolated 1-pixel noise speck will be treated as a real object and kept. Denoise heavily speckled scans before thinning!
 - **Large `alpha` values:** Setting `alpha` too high in **W4** will start trimming genuine short branches or sharp shape corners, reducing fidelity.
@@ -259,8 +236,4 @@ See [docs/References.md](https://www.google.com/search?q=docs%2FReferences.md) f
 | **Kerem Özdemir** | `220503048` | e220503048@stud.tau.edu.tr |
 | **Mustafa Kaya** | `200503020` | e200503020@stud.tau.edu.tr |
 
-&lt;div align=&quot;center&quot;&gt;
-
 *Made with ☕, NumPy broadcasting, and a healthy respect for 8-connectivity.*
-
-&lt;/div&gt;
