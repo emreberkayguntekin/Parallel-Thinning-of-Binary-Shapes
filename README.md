@@ -1,14 +1,23 @@
+<div align="center">
+
 # 🦴 Parallel Thinning of Binary Shapes
 
 ### Zhang–Suen (1984) & **TG-ZS (Topology-Guarded Zhang–Suen)**
 
 *Peeling pixels layer by layer — without breaking a single bone.*
 
-[](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes) [](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes) [Python](https://www.google.com/search?q=src%2Fall_in_one_extended.ipynb) [Paper](https://www.google.com/search?q=https%3A%2F%2Fdoi.org%2F10.1145%2F357994.358023)
+[[https://img.shields.io/badge/Course-INF605_Image_Processing-257de0?style=for-the-badge]](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes)
+[[https://img.shields.io/badge/Türk--Alman_Üniversitesi-Group_9-f47230?style=for-the-badge]](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes)
+[[https://img.shields.io/badge/Python-NumPy_·_SciPy_·_Pillow-3776AB?style=for-the-badge&logo=python&logoColor=white]](src/all_in_one_extended.ipynb)
+[[https://img.shields.io/badge/CACM_1984-Zhang_%26_Suen-00b894?style=for-the-badge]](https://doi.org/10.1145/357994.358023)
 
+<br>
 
+<img src="assets/thinning_evolution_shape.gif" alt="Parallel Thinning in Action on MPEG-7 teddy-1" width="95%">
 
 *Classic **Zhang–Suen (1984)** vs. our **TG-ZS** extension peeling `teddy-1.png` in real time — bright pixels are deleted on the current pass, the dark silhouette shows the original shape, and the right panel tracks their live difference map.*
+
+</div>
 
 ---
 
@@ -41,9 +50,13 @@ Classic Zhang–Suen is fast and elegant, *but* it has a few mischievous quirks 
 
 > **Idempotent Bonus:** After W4 removes a spur, TG-ZS runs a quick clean-up pass (W1 + W2) and staircase removal (W3) so that `tg_zs(tg_zs(x)) == tg_zs(x)`. Feed it its own output and nothing changes!
 
+<div align="center">
 
+<img src="data/TG-ZS_flowchart.png" alt="TG-ZS Flowchart" width="92%">
 
 *Complete pipeline of `tg_zs(binary, alpha=1.0, lu_wang=True, guard=True, strict=True)` — every box maps directly to the code in `src/all_in_one_extended.ipynb`.*
+
+</div>
 
 ---
 
@@ -53,7 +66,9 @@ Classic Zhang–Suen is fast and elegant, *but* it has a few mischievous quirks 
 
 Every foreground pixel `P1 = 1` checks its eight surrounding neighbors clockwise from North (`P2`) back to North-West (`P9`):
 
-
+<div align="center">
+  <img src="data/Designations%20of%20the%20nine%20pixels%20in%20a%203%20x%203%20window.png" alt="3x3 Window Designations" width="520">
+</div>
 
 Two simple numbers decide whether `P1` is safe to peel:
 - **`B(P1)`** — total number of foreground neighbors around `P1`.
@@ -62,7 +77,9 @@ Two simple numbers decide whether `P1` is safe to peel:
 - **`A(P1)`** — number of **`0 → 1` transitions** while walking the ring `P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P2`.
   - A pixel can only be deleted if **`A(P1) == 1`** (its foreground neighbors form a single unbroken arc).
 
-
+<div align="center">
+  <img src="data/counting%20the%2001%20patterns%20in%20the%20ordered%20set%20P2,%20P3,%20P4,%20....%20P8,%20P9.png" alt="Counting 01 transitions" width="500">
+</div>
 
 Look at the diagram above: walking around `P1`, there are **two** `0 → 1` transitions, so **`A(P1) = 2`**. That means `P1` is a **bridge** holding two separate foreground groups together. Deleting it would snap the shape in half — so the algorithm leaves it right where it is!
 
@@ -72,8 +89,8 @@ If you deleted every boundary pixel at once, a 2-pixel-thick stroke would evapor
 
 | Sub-Iteration | Directional Conditions (must both equal `0`) | Pixels Targeted |
 | :---: | :--- | :--- |
-| **Pass 1** | `P2 · P4 · P6 = 0` and `P4 · P6 · P8 = 0` | South-east boundary points & north-west corner points |
-| **Pass 2** | `P2 · P4 · P8 = 0` and `P2 · P6 · P8 = 0` | North-west boundary points & south-east corner points |
+| **Pass 1** | `P2 · P4 · P6 = 0` &nbsp;and&nbsp; `P4 · P6 · P8 = 0` | South-east boundary points & north-west corner points |
+| **Pass 2** | `P2 · P4 · P8 = 0` &nbsp;and&nbsp; `P2 · P6 · P8 = 0` | North-west boundary points & south-east corner points |
 
 Within each pass, **all** qualifying pixels are marked on the frozen image *first*, then deleted **simultaneously**. Order does not matter — that's what makes the rule genuinely **parallel**.
 
@@ -84,9 +101,11 @@ Before jumping into Zhang–Suen, the repository also covers the classical morph
 - **Sequential Hit-or-Miss Thinning** (`A ⊗ {B}`): rotates structuring elements `B¹` through `B⁸` clockwise by 45° and peels one direction per pass, finishing with conversion to **m-connectivity** to remove redundant paths.
 - **Morphological Skeletons & Maximal Disks** (`S(A)`): finds the centers of maximal disks fitting inside `A`, computed via repeated erosions and openings — and fully reconstructible if you keep each erosion level `k`!
 
-
-
-
+<div align="center">
+  <img src="data/Thinning%20of%20binary%20shapes.png" alt="Thinning of binary shapes with B1 to B8" width="48%">
+  &nbsp;&nbsp;
+  <img src="data/skeletons.png" alt="Morphological skeletons and maximal disks" width="48%">
+</div>
 
 ---
 
@@ -94,11 +113,15 @@ Before jumping into Zhang–Suen, the repository also covers the classical morph
 
 Shapes are fun, but real-world ink is where thinning algorithms earn their stripes. Watch how **Zhang–Suen** and **TG-ZS** peel the HCL2000 Chinese dragon character (`hcl_long.png`) side by side:
 
-
+<div align="center">
+  <img src="assets/thinning_evolution_handwriting.gif" alt="Handwriting skeletonization on HCL2000 hcl_long" width="95%">
+</div>
 
 And here is a rapid tour across **all 6 datasets bundled in `src/data/`** using the exact 5-panel comparison view from `src/all_in_one_extended.ipynb` (Original → Binarized → Zhang–Suen → TG-ZS → Difference Map). Keep an eye on **`heart-1`**: classic Zhang–Suen loses the vertical line pointing into the bottom tip of the heart, while **TG-ZS** preserves it cleanly!
 
-
+<div align="center">
+  <img src="assets/dataset_showcase_comparison.gif" alt="6-Dataset Comparison Showcase" width="98%">
+</div>
 
 ### Snapshot Metrics (Measured Directly from `all_in_one_extended.ipynb`)
 
@@ -125,7 +148,7 @@ Measured with `src/all_in_one_extended.ipynb`'s exact preprocessing (`prepare` +
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes.git
+git clone [https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes.git](https://github.com/emreberkayguntekin/Parallel-Thinning-of-Binary-Shapes.git)
 cd Parallel-Thinning-of-Binary-Shapes
 pip install numpy scipy matplotlib pandas pillow ipywidgets
 ```
@@ -134,7 +157,7 @@ pip install numpy scipy matplotlib pandas pillow ipywidgets
 
 ### 2. Launch the Interactive Explorer
 
-Open [src/all\_in\_one\_extended.ipynb](https://www.google.com/search?q=src%2Fall_in_one_extended.ipynb) in Jupyter Lab / VS Code and run the cell. You'll get a live dropdown + **"Random image + compare"** button across all datasets!
+Open [`src/all_in_one_extended.ipynb`](src/all_in_one_extended.ipynb) in Jupyter Lab / VS Code and run the cell. You'll get a live dropdown + **"Random image + compare"** button across all datasets!
 
 ### 3. Minimal Python API Usage
 
@@ -218,13 +241,13 @@ diff_rgb = difference_map(binary_image, zs_result.skeleton, tg_skeleton)
 
 ## 📚 Key References
 
-1. **Zhang, T. Y., & Suen, C. Y. (1984).** A fast parallel algorithm for thinning digital patterns. *Communications of the ACM*, 27(3), 236–239. DOI: [10.1145/357994.358023](https://www.google.com/search?q=https%3A%2F%2Fdoi.org%2F10.1145%2F357994.358023)
+1. **Zhang, T. Y., & Suen, C. Y. (1984).** A fast parallel algorithm for thinning digital patterns. *Communications of the ACM*, 27(3), 236–239. DOI: [`10.1145/357994.358023`](https://doi.org/10.1145/357994.358023)
 2. **Gonzalez, R. C., & Woods, R. E. (2018).** *Digital Image Processing* (4th ed.), Chapter 9: Morphological Image Processing. Pearson.
 3. **Lü, H. E., & Wang, P. S. P. (1986).** A comment on "A fast parallel algorithm for thinning digital patterns." *Communications of the ACM*, 29(3), 239–242.
 4. **Lam, L., Lee, S.-W., & Suen, C. Y. (1992).** Thinning methodologies — A comprehensive survey. *IEEE TPAMI*, 14(9), 869–885.
 5. **Guo, Z., & Hall, R. W. (1989).** Parallel thinning with two-subiteration algorithms. *Communications of the ACM*, 32(3), 359–373.
 
-See [docs/References.md](https://www.google.com/search?q=docs%2FReferences.md) for the full bibliography.
+See [`docs/References.md`](docs/References.md) for the full bibliography.
 
 ---
 
@@ -236,4 +259,8 @@ See [docs/References.md](https://www.google.com/search?q=docs%2FReferences.md) f
 | **Kerem Özdemir** | `220503048` | e220503048@stud.tau.edu.tr |
 | **Mustafa Kaya** | `200503020` | e200503020@stud.tau.edu.tr |
 
+<div align="center">
+
 *Made with ☕, NumPy broadcasting, and a healthy respect for 8-connectivity.*
+
+</div>
