@@ -23,7 +23,7 @@
 
 <br>
 
-<img src="assets/thinning_evolution_shape.gif" alt="Parallel Thinning in Action on MPEG-7 teddy-1" width="95%">
+<img src="assets/image_3a2ecde4.gif" alt="Parallel Thinning in Action on MPEG-7 teddy-1" width="95%">
 
 <p><i>Classic <b>Zhang–Suen (1984)</b> vs. our <b>TG-ZS</b> extension peeling <code>teddy-1.png</code> in real time — bright pixels are deleted on the current pass, the dark silhouette shows the original shape, and the right panel tracks their live difference map.</i></p>
 
@@ -124,13 +124,13 @@ Before jumping into Zhang–Suen, the repository also covers the classical morph
 Shapes are fun, but real-world ink is where thinning algorithms earn their stripes. Watch how **Zhang–Suen** and **TG-ZS** peel the HCL2000 Chinese dragon character (`hcl_long.png`) side by side:
 
 <div align="center">
-  <img src="assets/thinning_evolution_handwriting.gif" alt="Handwriting skeletonization on HCL2000 hcl_long" width="95%">
+  <img src="assets/image_965195f0.gif" alt="Handwriting skeletonization on HCL2000 hcl_long" width="95%">
 </div>
 
 And here is a rapid tour across **all 6 datasets bundled in `src/data/`** using the exact 5-panel comparison view from `src/all_in_one_extended.ipynb` (Original → Binarized → Zhang–Suen → TG-ZS → Difference Map). Keep an eye on **`heart-1`**: classic Zhang–Suen loses the vertical line pointing into the bottom tip of the heart, while **TG-ZS** preserves it cleanly!
 
 <div align="center">
-  <img src="assets/dataset_showcase_comparison.gif" alt="6-Dataset Comparison Showcase" width="98%">
+  <img src="assets/image_ca44cfd1.gif" alt="6-Dataset Comparison Showcase" width="98%">
 </div>
 
 ### Snapshot Metrics (Measured Directly from `all_in_one_extended.ipynb`)
