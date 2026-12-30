@@ -1,3 +1,4 @@
+[readme.md](https://github.com/user-attachments/files/37000740/readme.md)
 # 🦴 Parallel Thinning of Binary Shapes
 
 ### Zhang–Suen (1984) & **TG-ZS (Topology-Guarded Zhang–Suen)**
